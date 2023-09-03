@@ -1,11 +1,11 @@
 ## General
 1. Clone the repository to your local machine. If you're new to Git & Github, we recommend using [GitHub Desktop](https://desktop.github.com/)
 2. Download & open [Visual Studio Code](https://code.visualstudio.com/)
-3. Open the cloned repository in Visual Studio Code (VSC). (File -> Open Folder)
+3. Open the cloned repository in Visual Studio Code (VS Code). (File -> Open Folder)
 
 ## API
 1. Download & Install [Python](https://www.python.org/downloads/)
-2. Open a terminal in VSC
+2. Open a terminal in VS Code
 3. Run:
 ```bash
 cd api && pip install -r requirements.txt
@@ -17,7 +17,7 @@ cd api && pip install -r requirements.txt
 
 ## Client
 1. Download & Install Install LTS version of [Node.js](https://nodejs.org/en)
-2. Open a terminal in VSC
+2. Open a terminal in VS Code
 3. Run:
 ```bash
 cd client && npm install
