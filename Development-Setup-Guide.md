@@ -1,0 +1,38 @@
+## General
+1. Clone the repository to your local machine. If you're new to Git & Github, we recommend using [GitHub Desktop](https://desktop.github.com/)
+2. Download & open [Visual Studio Code](https://code.visualstudio.com/)
+3. Open the cloned repository in Visual Studio Code (VSC). (File -> Open Folder)
+
+## API
+1. Download & Install [Python](https://www.python.org/downloads/)
+2. Open a terminal in VSC
+3. Run:
+```bash
+cd api && pip install -r requirements.txt
+```
+4. Download & Install the following VS Code extensions:
+  - [Flake8](https://marketplace.visualstudio.com/items?itemName=ms-python.flake8)
+  - [autopep8](https://marketplace.visualstudio.com/items?itemName=ms-python.autopep8)
+  - [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python)
+
+## Client
+1. Download & Install Install LTS version of [Node.js](https://nodejs.org/en)
+2. Open a terminal in VSC
+3. Run:
+```bash
+cd client && npm install
+```
+4. Download & Install the following VS Code extension:
+  - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
+
+## Running both the Client & API:
+### You'll need to open two terminals in VS Code
+1. To run the client side, navigate to the client directory and run
+```bash
+cd client && npm run dev
+```
+2. To run the API side, navigate to the api directory and run
+```bash
+cd api && python app.py
+```
+
