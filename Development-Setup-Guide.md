@@ -51,7 +51,7 @@ python app.py
 ```
 
 ## Troubleshooting
-If you're getting an error on the API regarding Python packages, try the following:
+If you're getting an error on the API side regarding Python packages, try the following:
 1. Create a Python virtual environment:
 ```bash
 cd api
