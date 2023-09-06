@@ -7,11 +7,15 @@
 ## API
 1. Download & Install [Python](https://www.python.org/downloads/)
 2. Open a terminal in VS Code
-3. Run:
+3. Switch to the api directory by running:
 ```bash
-cd api && pip install -r requirements.txt
+cd api
 ```
-4. Download & Install the following VS Code extensions:
+4. Install python packages:
+```bash
+pip install -r requirements.txt
+```
+5. Download & Install the following VS Code extensions:
   - [Flake8](https://marketplace.visualstudio.com/items?itemName=ms-python.flake8)
   - [autopep8](https://marketplace.visualstudio.com/items?itemName=ms-python.autopep8)
   - [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python)
