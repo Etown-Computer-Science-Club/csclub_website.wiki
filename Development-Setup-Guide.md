@@ -55,19 +55,27 @@ If you're getting an error on the API regarding Python packages, try the followi
 1. Create a Python virtual environment:
 ```bash
 cd api
-python3 -m venv myenv
+python3 -m venv venv
 ```
 2. Activate the virtual environment
-Mac:
+- Mac:
 ```bash
-source myenv/bin/activate
+source venv/bin/activate
 ```
-Windows:
+- Windows:
 ```bash
-.\myenv\Scripts\activate
+.\venv\Scripts\activate
 ```
-3. Deactivate
-After you're done using the virtual environment, you'll need to deactivate. Just run:
+3. Install python packages in the virtual environment
+```bash
+pip install -r requirements.txt
+```
+4. Try running the python app again:
+```bash
+python app.py
+```
+5. Deactivate
+- After you're done working in the project, you'll need to deactivate the virtual environment. Just run:
 ```bash
 deactivate
 ```
