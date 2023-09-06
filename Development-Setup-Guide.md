@@ -23,21 +23,27 @@ pip install -r requirements.txt
 ## Client
 1. Download & Install Install LTS version of [Node.js](https://nodejs.org/en)
 2. Open a terminal in VS Code
-3. Run:
+3. Switch to the client directory by running:
 ```bash
-cd client && npm install
+cd client
 ```
-4. Download & Install the following VS Code extension:
+4. Install npm packages:
+```bash
+npm install
+```
+5. Download & Install the following VS Code extension:
   - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 
 ## Running both the Client & API:
 ### You'll need to open two terminals in VS Code
 1. To run the client side, navigate to the client directory and run
 ```bash
-cd client && npm run dev
+cd client
+npm run dev
 ```
 2. To run the API side, navigate to the api directory and run
 ```bash
-cd api && python app.py
+cd api
+python app.py
 ```
 
