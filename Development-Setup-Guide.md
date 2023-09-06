@@ -5,7 +5,7 @@
 
 2. Download & open [Visual Studio Code](https://code.visualstudio.com/)
 3. Open the cloned repository in Visual Studio Code (VS Code). (File -> Open Folder)
-4. [Trello](https://trello.com/b/oVuJPRdV/computer-science-club) - Used to track work on the project
+4. [Trello](https://trello.com/b/oVuJPRdV/computer-science-club) - Used to track work needed to be done on the project
 
 ## API
 1. Download & Install [Python](https://www.python.org/downloads/)
