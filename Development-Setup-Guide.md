@@ -50,3 +50,25 @@ cd api
 python app.py
 ```
 
+## Troubleshooting
+If you're getting an error on the API regarding Python packages, try the following:
+1. Create a Python virtual environment:
+```bash
+cd api
+python3 -m venv myenv
+```
+2. Activate the virtual environment
+Mac:
+```bash
+source myenv/bin/activate
+```
+Windows:
+```bash
+.\myenv\Scripts\activate
+```
+3. Deactivate
+After you're done using the virtual environment, you'll need to deactivate. Just run:
+```bash
+deactivate
+```
+
