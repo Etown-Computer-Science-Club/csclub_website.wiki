@@ -1,8 +1,11 @@
 ## General
-1. Clone the repository to your local machine. If you're new to Git & Github, we recommend using [GitHub Desktop](https://desktop.github.com/)
+1. Clone the repository to your local machine.
+- If you're new to Git & Github, we recommend using [GitHub Desktop](https://desktop.github.com/)
+- You'll also need to install [Git](https://git-scm.com/downloads)
+
 2. Download & open [Visual Studio Code](https://code.visualstudio.com/)
 3. Open the cloned repository in Visual Studio Code (VS Code). (File -> Open Folder)
-4. [Trello](https://trello.com/b/oVuJPRdV/computer-science-club)
+4. [Trello](https://trello.com/b/oVuJPRdV/computer-science-club) - Used to track work on the project
 
 ## API
 1. Download & Install [Python](https://www.python.org/downloads/)
