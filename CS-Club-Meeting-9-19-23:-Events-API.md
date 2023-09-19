@@ -145,9 +145,7 @@
     - **app.py**
         ```python
         from flask import Flask
-        from events import events
-
-_bp
+        from events import events_bp
 
         app = Flask(__name__)
         app.register_blueprint(events_bp)
