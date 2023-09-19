@@ -40,10 +40,10 @@
 
 1. **Run Your Flask App**: If it's not already running, start your Flask application by running `python app.py` in your terminal.
 2. **Open Postman**: Launch Postman or any API testing tool you're comfortable with.
-3. **Create a GET Request**: In Postman, create a new GET request and set the URL to `http://localhost:5000/events/1` to fetch the event with ID 1.
+3. **Create a GET Request**: In Postman, create a new GET request and set the URL to `http://localhost:8000/events/1` to fetch the event with ID 1.
 4. **Send the Request**: Click the "Send" button.
 5. **Check the Output**: You should see JSON data for the event with ID 1. If you see this, congrats! Your GET route works.
-6. **Test Edge Cases**: Try fetching an event with an ID that doesn't exist (e.g., `http://localhost:5000/events/100`). You should get a 404 error with a message saying "Event not found."
+6. **Test Edge Cases**: Try fetching an event with an ID that doesn't exist (e.g., `http://localhost:8000/events/100`). You should get a 404 error with a message saying "Event not found."
 
 ---
 
@@ -84,7 +84,7 @@
 
 ### Testing:
 
-1. **Create a POST Request**: In Postman, create a new POST request and set the URL to `http://localhost:5000/events`.
+1. **Create a POST Request**: In Postman, create a new POST request and set the URL to `http://localhost:8000/events`.
 2. **Set JSON Body**: Go to the "Body" tab in Postman, select "raw" and "JSON", and then enter the JSON data for a new event. For example:
     ```json
     {
@@ -97,7 +97,7 @@
     ```
 3. **Send the Request**: Click the "Send" button.
 4. **Check the Output**: You should see the JSON data for the new event returned, along with a 201 status code, indicating that the event was successfully created.
-5. **Verify Addition**: To confirm that the event was added, send a GET request to `http://localhost:5000/events` and check that the new event appears in the list.
+5. **Verify Addition**: To confirm that the event was added, send a GET request to `http://localhost:8000/events` and check that the new event appears in the list.
 
 ---
 
