@@ -95,6 +95,7 @@
         "location": "E281"
     }
     ```
+![](https://github.com/Etown-Computer-Science-Club/csclub_website/blob/main/docs/postmanPostEx.png)
 3. **Send the Request**: Click the "Send" button.
 4. **Check the Output**: You should see the JSON data for the new event returned, along with a 201 status code, indicating that the event was successfully created.
 5. **Verify Addition**: To confirm that the event was added, send a GET request to `http://localhost:8000/events` and check that the new event appears in the list.
