@@ -228,7 +228,7 @@ EVENT_SCHEMA = {
 
         event = next((item for item in events if item['id'] == event_id), None)
         if event is None:
-        return jsonify({"error": "Event not found"}), 404
+            return jsonify({"error": "Event not found"}), 404
 
         event.update(update_data)
 
