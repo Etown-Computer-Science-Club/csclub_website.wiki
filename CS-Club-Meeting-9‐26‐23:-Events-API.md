@@ -219,10 +219,14 @@ EVENT_SCHEMA = {
     @events_bp.route('/events/<int:event_id>', methods=['PUT'])
     def update_event(event_id):
         update_data = request.json
-        is_valid, message = validator.validate(update_data)
 
+        is_valid, message = validator.validate(update_data)
         if not is_valid:
             return jsonify({"error": message}), 400
+
+        event = next((item for item in events if item['id'] == event_id), None)
+        if event is None:
+        return jsonify({"error": "Event not found"}), 404
 
         event.update(update_data)
 
