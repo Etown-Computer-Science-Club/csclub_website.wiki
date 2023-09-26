@@ -166,10 +166,10 @@ Using Postman, try sending a POST or PUT request with missing fields. You should
             # Check for missing or unexpected fields
             for field in data:
                 if field not in self.schema:
-                    return False, f"Unexpected field {field} found"
+                    return False, f"Unexpected field found: {field}"
             for field, properties in self.schema.items():
                 if properties.get('required') and field not in data:
-                    return False, f"Missing {field} property"
+                    return False, f"Missing property: {field}"
             return True, ""
     ```
 
