@@ -176,7 +176,7 @@ Using Postman, try sending a POST or PUT request with missing fields. You should
             - If a field is not listed in the `schema` but is present in the `data`, it returns `False` along with a message indicating the unexpected field.
             - If all checks pass, it returns `True`.
 
-2. **Define the Schema for Event Data**: Define a schema for the event data that specifies which fields are required. Please this above the event functions.
+2. **Define the Schema for Event Data**: Define a schema for the event data that specifies which fields are required. Place this above the event functions.
 
 ```python
 EVENT_SCHEMA = {
@@ -192,6 +192,10 @@ EVENT_SCHEMA = {
    Create an instance of the Validator class with the schema:
 
     ```python
+    # at the top of the file
+    from validator import Validator
+
+    # above the event functions
     validator = Validator(EVENT_SCHEMA)
     ```
 
