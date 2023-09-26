@@ -1,4 +1,4 @@
-## Before you begin, make sure to pull changes from the Git repository (using Github Desktop?)
+## Before you begin, make sure to pull changes from the Git repository (using Github Desktop)
 
 ### Part 1: Create a `/events/{id}` PUT Route
 
