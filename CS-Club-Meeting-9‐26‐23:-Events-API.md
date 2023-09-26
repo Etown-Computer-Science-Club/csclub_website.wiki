@@ -95,15 +95,15 @@ In this section, you will add data validation for the new event information comi
         new_event = request.json
 
         if 'name' not in new_event:
-            return jsonify({"error"}: "Missing name property"), 400
+            return jsonify({"error": "Missing name property"}), 400
         elif 'description' not in new_event:
-            return jsonify({"error"}: "Missing description property"), 400
+            return jsonify({"error": "Missing description property"}), 400
         elif 'startDate' not in new_event:
-            return jsonify({"error"}: "Missing startDate property"), 400
+            return jsonify({"error": "Missing startDate property"}), 400
         elif 'endDate' not in new_event:
-            return jsonify({"error"}: "Missing endDate property"), 400
+            return jsonify({"error": "Missing endDate property"}), 400
         elif 'location' not in new_event:
-            return jsonify({"error"}: "Missing location property"), 400
+            return jsonify({"error": "Missing location property"}), 400
 
         # Assign a new ID and append the event as before
         new_event['id'] = max([e['id'] for e in events]) + 1
@@ -124,15 +124,15 @@ In this section, you will add data validation for the new event information comi
         update_data = request.json
 
         if 'name' not in update_data:
-            return jsonify({"error"}: "Missing name property"), 400
+            return jsonify({"error": "Missing name property"}), 400
         elif 'description' not in update_data:
-            return jsonify({"error"}: "Missing description property"), 400
+            return jsonify({"error": "Missing description property"}), 400
         elif 'startDate' not in update_data:
-            return jsonify({"error"}: "Missing startDate property"), 400
+            return jsonify({"error": "Missing startDate property"}), 400
         elif 'endDate' not in update_data:
-            return jsonify({"error"}: "Missing endDate property"), 400
+            return jsonify({"error": "Missing endDate property"}), 400
         elif 'location' not in update_data:
-            return jsonify({"error"}: "Missing location property"), 400
+            return jsonify({"error": "Missing location property"}), 400
 
         event.update(update_data)
 
