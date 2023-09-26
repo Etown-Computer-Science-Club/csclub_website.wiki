@@ -1,3 +1,5 @@
+## Before you begin, make sure to pull changes from Github Desktop!
+
 ### Part 1: Create a `/events/{id}` PUT Route
 
 In this section, you'll create a PUT route that updates an existing event based on its ID.
