@@ -41,7 +41,79 @@ In this section, you'll create a PUT route that updates an existing event based 
 
 ### Part 2: Validate Data for POST and PUT Requests
 
-In this section, you'll add data validation for the new event information coming from the POST/PUT request.
+In this section, you will add data validation for the new event information coming from the POST/PUT request using simple `if` statements.
+
+#### Steps:
+
+1. **Update the POST and PUT Routes**: In the `add_event()` and `update_event()` functions, add `if` statements to check if all the necessary fields are present in the request data.
+
+    Update the `add_event()` function:
+
+    ```python
+    @events_bp.route('/events', methods=['POST'])
+    def add_event():
+        new_event = request.json
+        required_fields = ['name', 'description', 'startDate', 'endDate', 'location']
+        for field in required_fields:
+            if field not in new_event:
+                return jsonify({"error": f"Missing {field} property"}), 400
+        # Assign a new ID and append the event as before
+        new_event['id'] = max([e['id'] for e in events]) + 1
+        events.append(new_event)
+        return jsonify(new_event), 201
+    ```
+
+    Update the `update_event()` function:
+
+    ```python
+    @events_bp.route('/events/<int:event_id>', methods=['PUT'])
+    def update_event(event_id):
+        event = next((item for item in events if item['id'] == event_id), None)
+        if event is None:
+            return jsonify({"error": "Event not found"}), 404
+        update_data = request.json
+        event.update(update_data)
+        return jsonify(event)
+    ```
+
+    - **Explanation**: 
+        - Before processing the `event_data`, the code checks if all the required fields are present in the `new_event` or `update_data`.
+        - If a field is missing, it immediately returns an error message with a 400 status code.
+
+2. **Save the File**: Make sure to save your changes.
+
+#### Testing:
+
+The testing steps remain the same as described above.
+
+---
+
+### Explanation of `event.update`:
+
+In Python, dictionaries have an `update()` method that takes another dictionary as an argument and updates the dictionary with elements from the given dictionary. If a key in the original dictionary doesn't exist, it will be added to the dictionary. If a key already exists, its value is updated.
+
+Here is a simple example:
+
+```python
+original_dict = {'a': 1, 'b': 2}
+update_dict = {'b': 3, 'c': 4}
+original_dict.update(update_dict)
+print(original_dict)
+```
+
+Output:
+
+```plaintext
+{'a': 1, 'b': 3, 'c': 4}
+```
+
+In the `update_event()` function, `event.update(update_data)` updates the `event` dictionary with data from `update_data`.
+
+---
+
+### Refactoring
+
+In the future, you can refactor the validation code into a separate function or class to make the code more organized and maintainable.
 
 #### Steps:
 
@@ -56,13 +128,9 @@ In this section, you'll add data validation for the new event information coming
         return True, ""
     ```
 
-    - **Explanation**: 
-        - `required_fields` contains the list of fields that must be present in the `event_data`.
-        - The function iterates through each field and checks if it is present in the `event_data`.
-        - If a field is missing, it returns `False` along with a message indicating the missing field.
-        - If all fields are present, it returns `True`.
-
 2. **Use the Validation Function in POST and PUT Routes**: In the `add_event()` and `update_event()` functions, call the `validate_event_data()` function to validate the incoming data.
+
+    Update the `add_event()` and `update_event()` functions:
 
     ```python
     @events_bp.route('/events', methods=['POST'])
@@ -88,39 +156,4 @@ In this section, you'll add data validation for the new event information coming
 
 3. **Save the File**: Make sure to save your changes.
 
-#### Testing:
-
-1. **Test the POST Request**:
-    - In Postman, create a new POST request and set the URL to `http://localhost:8000/events`.
-    - Try sending incomplete data and ensure you get a validation error.
-    - Example body: `{"name": "New Event"}`. This should return an error since other fields are missing.
-  
-2. **Test the PUT Request**:
-    - Create a new PUT request and set the URL to `http://localhost:8000/events/1`.
-    - Try updating the event with incomplete data and ensure you get a validation error.
-    - Example body: `{"description": "Updated Description"}`. This should work since it's an update and not all fields are required at once.
-
----
-
-### Refactoring
-
-In the future, you can refactor the `validate_event_data` function into a validation class that can accept min, max, and check types (int vs string).
-
-```python
-class EventValidator:
-    def __init__(self, data):
-        self.data = data
-
-    def validate(self):
-        # Your validation logic here
-        pass
-```
-
-Then, you can use it like this:
-
-```python
-validator = EventValidator(new_event)
-is_valid, message = validator.validate()
-```
-
-This will make the code more organized and make it easier to add more validation rules in the future.
+This refactoring will make the code cleaner, and the validation logic will be in one place, making it easier to update or enhance in the future.
