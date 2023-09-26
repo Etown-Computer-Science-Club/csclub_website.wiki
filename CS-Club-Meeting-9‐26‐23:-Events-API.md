@@ -163,20 +163,26 @@ Using Postman, try sending a POST or PUT request with missing fields. You should
             self.schema = schema
 
         def validate(self, data):
+            # Check for missing or unexpected fields
+            for field in data:
+                if field not in self.schema:
+                    return False, f"Unexpected field {field} found"
             for field, properties in self.schema.items():
                 if properties.get('required') and field not in data:
                     return False, f"Missing {field} property"
-                if field not in self.schema and field in data:
-                    return False, f"Unexpected field {field} found"
             return True, ""
     ```
 
-    - **Explanation**:
-        - The `Validator` class is initialized with a `schema`.
-        - The `validate` method iterates through each field in the schema and checks the following:
-            - If a field is marked as `required` in the schema but is not present in the `data`, it returns `False` along with a message indicating the missing field.
-            - If a field is not listed in the `schema` but is present in the `data`, it returns `False` along with a message indicating the unexpected field.
-            - If all checks pass, it returns `True`.
+-   **Explanation**:
+    -   The `Validator` class is initialized with a `schema`.
+    -   The `validate` method performs two main checks:
+        1. It first iterates through each field in the provided `data` and checks the following:
+            - If a field is present in the `data` but is not listed in the `schema`, it's considered as an unexpected field. The method returns `False` along with a message indicating the unexpected field.
+        2. It then iterates through each field in the `schema` and checks the following:
+            - If a field is marked as `required` in the `schema` but is not present in the `data`, it’s considered as a missing field. The method returns `False` along with a message indicating the missing field.
+    -   If all checks pass (no unexpected or missing fields), it returns `True`.
+
+This process ensures that the data adheres to the expected structure as defined in the `schema`, providing robust validation for the incoming data.
 
 2. **Define the Schema for Event Data**: Define a schema for the event data that specifies which fields are required. Place this above the event functions.
 
