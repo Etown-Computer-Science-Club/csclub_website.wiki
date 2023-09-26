@@ -13,12 +13,14 @@ In this section, you'll create a PUT route that updates an existing event based 
         event = next((item for item in events if item['id'] == event_id), None)
         if event is None:
             return jsonify({"error": "Event not found"}), 404
+
         update_data = request.json
         event.update(update_data)
+
         return jsonify(event)
     ```
 
-    - **Explanation**: 
+    - **Explanation**:
         - `@events_bp.route('/events/<int:event_id>', methods=['PUT'])`: This line defines a new route that listens for PUT requests and expects an `event_id` as a parameter.
         - The `event` is searched in the `events` list.
         - If the `event` is not found, a 404 error is returned.
@@ -27,64 +29,6 @@ In this section, you'll create a PUT route that updates an existing event based 
         - The updated `event` is returned in JSON format.
 
 3. **Save the File**: Make sure to save your changes.
-
-#### Testing:
-
-1. **Run Your Flask App**: If it's not already running, start your Flask application.
-2. **Open Postman**: Launch Postman or any API testing tool.
-3. **Create a PUT Request**: In Postman, create a new PUT request and set the URL to `http://localhost:8000/events/1` to update the event with ID 1.
-4. **Set JSON Body**: Go to the "Body" tab in Postman, select "raw" and "JSON", and then enter the JSON data for updating the event.
-5. **Send the Request**: Click the "Send" button.
-6. **Check the Output**: You should see the updated JSON data for the event with ID 1.
-
----
-
-### Part 2: Validate Data for POST and PUT Requests
-
-In this section, you will add data validation for the new event information coming from the POST/PUT request using simple `if` statements.
-
-#### Steps:
-
-1. **Update the POST and PUT Routes**: In the `add_event()` and `update_event()` functions, add `if` statements to check if all the necessary fields are present in the request data.
-
-    Update the `add_event()` function:
-
-    ```python
-    @events_bp.route('/events', methods=['POST'])
-    def add_event():
-        new_event = request.json
-        required_fields = ['name', 'description', 'startDate', 'endDate', 'location']
-        for field in required_fields:
-            if field not in new_event:
-                return jsonify({"error": f"Missing {field} property"}), 400
-        # Assign a new ID and append the event as before
-        new_event['id'] = max([e['id'] for e in events]) + 1
-        events.append(new_event)
-        return jsonify(new_event), 201
-    ```
-
-    Update the `update_event()` function:
-
-    ```python
-    @events_bp.route('/events/<int:event_id>', methods=['PUT'])
-    def update_event(event_id):
-        event = next((item for item in events if item['id'] == event_id), None)
-        if event is None:
-            return jsonify({"error": "Event not found"}), 404
-        update_data = request.json
-        event.update(update_data)
-        return jsonify(event)
-    ```
-
-    - **Explanation**: 
-        - Before processing the `event_data`, the code checks if all the required fields are present in the `new_event` or `update_data`.
-        - If a field is missing, it immediately returns an error message with a 400 status code.
-
-2. **Save the File**: Make sure to save your changes.
-
-#### Testing:
-
-The testing steps remain the same as described above.
 
 ---
 
@@ -111,24 +55,145 @@ In the `update_event()` function, `event.update(update_data)` updates the `event
 
 ---
 
-### Refactoring
+#### Testing:
 
-In the future, you can refactor the validation code into a separate function or class to make the code more organized and maintainable.
+1. **Run Your Flask App**: If it's not already running, start your Flask application.
+2. **Open Postman**: Launch Postman or any API testing tool.
+3. **Create a PUT Request**: In Postman, create a new PUT request and set the URL to `http://localhost:8000/events/1` to update the event with ID 1.
+4. **Set JSON Body**: Go to the "Body" tab in Postman, select "raw" and "JSON", and then enter the JSON data for updating the event. For example:
+
+```json
+{
+	"name": "Updated Event",
+	"description": "This is an updated event",
+	"startDate": "2023-10-01 19:00",
+	"endDate": "2023-10-01 20:00",
+	"location": "E281"
+}
+```
+
+5. **Send the Request**: Click the "Send" button.
+6. **Check the Output**: You should see the updated JSON data for the event with ID 1.
+
+---
+
+### Part 2: Validate Data for POST and PUT Requests
+
+In this section, you will add data validation for the new event information coming from the POST/PUT request using simple `if` statements.
 
 #### Steps:
 
-1. **Create a Validation Function**: At the top of your `events.py` file, let's create a function to validate the event data.
+1. **Update the POST and PUT Routes**: In the `add_event()` and `update_event()` functions, add `if` statements to check if all the necessary fields are present in the request data.
+
+    Update the `add_event()` function:
 
     ```python
-    def validate_event_data(event_data):
-        required_fields = ['name', 'description', 'startDate', 'endDate', 'location']
-        for field in required_fields:
-            if field not in event_data:
-                return False, f"Missing {field} property"
-        return True, ""
+    @events_bp.route('/events', methods=['POST'])
+    def add_event():
+        new_event = request.json
+
+        if 'name' not in new_event:
+            return jsonify({"error"}: "Missing name property"), 400
+        elif 'description' not in new_event:
+            return jsonify({"error"}: "Missing description property"), 400
+        elif 'startDate' not in new_event:
+            return jsonify({"error"}: "Missing startDate property"), 400
+        elif 'endDate' not in new_event:
+            return jsonify({"error"}: "Missing endDate property"), 400
+        elif 'location' not in new_event:
+            return jsonify({"error"}: "Missing location property"), 400
+
+        # Assign a new ID and append the event as before
+        new_event['id'] = max([e['id'] for e in events]) + 1
+        events.append(new_event)
+
+        return jsonify(new_event), 201
     ```
 
-2. **Use the Validation Function in POST and PUT Routes**: In the `add_event()` and `update_event()` functions, call the `validate_event_data()` function to validate the incoming data.
+    Update the `update_event()` function:
+
+    ```python
+    @events_bp.route('/events/<int:event_id>', methods=['PUT'])
+    def update_event(event_id):
+        event = next((item for item in events if item['id'] == event_id), None)
+        if event is None:
+            return jsonify({"error": "Event not found"}), 404
+
+        update_data = request.json
+
+        if 'name' not in update_data:
+            return jsonify({"error"}: "Missing name property"), 400
+        elif 'description' not in update_data:
+            return jsonify({"error"}: "Missing description property"), 400
+        elif 'startDate' not in update_data:
+            return jsonify({"error"}: "Missing startDate property"), 400
+        elif 'endDate' not in update_data:
+            return jsonify({"error"}: "Missing endDate property"), 400
+        elif 'location' not in update_data:
+            return jsonify({"error"}: "Missing location property"), 400
+
+        event.update(update_data)
+
+        return jsonify(event)
+    ```
+
+    - **Explanation**:
+        - Before processing the event data, the code checks if all the required fields are present in the `new_event` or `update_data`.
+        - If a field is missing, it immediately returns an error message with a 400 status code.
+
+2. **Save the Files**: Make sure to save your changes.
+
+#### Testing:
+
+Using Postman, try sending a POST or PUT request with missing fields. You should see an error message with a 400 status code.
+
+---
+
+### Refactoring
+
+#### Steps:
+
+1. **Create a Validation Class**: In a new file, `validator.py`, let’s create a class called `Validator` to handle the validation based on the given schema.
+
+    ```python
+    class Validator:
+        def __init__(self, schema):
+            self.schema = schema
+
+        def validate(self, data):
+            for field, properties in self.schema.items():
+                if properties.get('required') and field not in data:
+                    return False, f"Missing {field} property"
+                if field not in self.schema and field in data:
+                    return False, f"Unexpected field {field} found"
+            return True, ""
+    ```
+
+    - **Explanation**:
+        - The `Validator` class is initialized with a `schema`.
+        - The `validate` method iterates through each field in the schema and checks the following:
+            - If a field is marked as `required` in the schema but is not present in the `data`, it returns `False` along with a message indicating the missing field.
+            - If a field is not listed in the `schema` but is present in the `data`, it returns `False` along with a message indicating the unexpected field.
+            - If all checks pass, it returns `True`.
+
+2. **Define the Schema for Event Data**: Define a schema for the event data that specifies which fields are required. Please this above the event functions.
+
+```python
+EVENT_SCHEMA = {
+    'name': {'required': True},
+    'description': {'required': True},
+    'startDate': {'required': True},
+    'endDate': {'required': True},
+    'location': {'required': True}
+}
+```
+
+3. **Use the Validation Class in POST and PUT Routes**: In the `add_event()` and `update_event()` functions, create an instance of the `Validator` class and call the `validate` method to validate the incoming data.
+   Create an instance of the Validator class with the schema:
+
+    ```python
+    validator = Validator(EVENT_SCHEMA)
+    ```
 
     Update the `add_event()` and `update_event()` functions:
 
@@ -136,24 +201,39 @@ In the future, you can refactor the validation code into a separate function or 
     @events_bp.route('/events', methods=['POST'])
     def add_event():
         new_event = request.json
-        is_valid, message = validate_event_data(new_event)
+
+        is_valid, message = validator.validate(new_event)
         if not is_valid:
             return jsonify({"error": message}), 400
-        # Rest of the code remains the same
+
+        # Assign a new ID and append the event as before
+        new_event['id'] = max([e['id'] for e in events]) + 1
+        events.append(new_event)
+
+        return jsonify(new_event), 201
 
     @events_bp.route('/events/<int:event_id>', methods=['PUT'])
     def update_event(event_id):
         update_data = request.json
-        is_valid, message = validate_event_data(update_data)
+        is_valid, message = validator.validate(update_data)
+
         if not is_valid:
             return jsonify({"error": message}), 400
-        # Rest of the code remains the same
+
+        event.update(update_data)
+
+        return jsonify(event)
     ```
 
-    - **Explanation**: 
-        - Before processing the `event_data`, it is validated using the `validate_event_data()` function.
+    - **Explanation**:
+        - An instance of the `Validator` class is created with the `EVENT_SCHEMA`.
+        - The `validate` method is called with the `new_event` or `update_data` to validate the data.
         - If the data is not valid, an error message is returned with a 400 status code.
 
-3. **Save the File**: Make sure to save your changes.
+4. **Save the File**: Make sure to save your changes.
 
-This refactoring will make the code cleaner, and the validation logic will be in one place, making it easier to update or enhance in the future.
+5. **Test the New Validator Class**: Using Postman, try sending a POST or PUT request with missing fields. You should still see an error message with a 400 status code.
+
+By using this approach, you now have a flexible and reusable validation system. In the future, you can easily extend the `Validator` class to handle more complex validation rules, such as checking data types, minimum and maximum values, and more.
+
+6. **Create a PR**: Create a pull request with the changes you made in this section.
