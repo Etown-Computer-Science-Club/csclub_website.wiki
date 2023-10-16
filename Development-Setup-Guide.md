@@ -9,6 +9,7 @@
 
 ## API
 1. Download & Install [Python](https://www.python.org/downloads/)
+- **Important: When installing, make sure you click the option to add Python to your PATH**
 2. Open a terminal in VS Code
 3. Switch to the api directory by running:
 ```bash
